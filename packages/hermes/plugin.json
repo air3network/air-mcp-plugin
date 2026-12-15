@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "air-agent",
+  "version": "0.2.0",
+  "description": "AIR Agent MCP for Hermes: connects Hermes to the user's AIR account through the hosted AIR Agent MCP server (https://agents.mcp.air3.com). Hermes can show the user's AIR credentials and share proofs from them, find products across merchants and buy them through checkout, and manage cards, spending limits, orders and refunds, paying only after the user approves. Intent Network closed-beta users can also post purchase requests and accept merchants' private offers. Includes the server's skills (air, air-spend, air-intent).",
+  "author": {
+    "name": "AIR3 Network",
+    "url": "https://air3.com"
+  },
+  "homepage": "https://github.com/air3network/air-agent-hermes/tree/main/packages/hermes",
+  "repository": "https://github.com/air3network/air-agent-hermes",
+  "license": "MIT",
+  "keywords": [
+    "air",
+    "moca",
+    "identity",
+    "credentials",
+    "sd-jwt",
+    "commerce",
+    "checkout",
+    "payments",
+    "intent-network",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "air": {
+          "trust": "untrusted",
+          "timeout": 300
+        }
+      }
+    }
+  }
+}

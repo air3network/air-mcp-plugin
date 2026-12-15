@@ -1,25 +1,30 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
-- The approval prompt names the site and the exact fields. The `pre_tool_call` hook now reads the
-  site's `/.well-known/air-kya` before asking, and `kya_visit` discloses only if its own discovery
-  returns the same site, environment, programId and fields; otherwise nothing is sent
-  (`TERMS_CHANGED`), and a disclosure with no approval on record is refused (`APPROVAL_MISSING`).
-  "Always" approvals now cover those exact terms only (`rule_key` per terms).
-- `hermes air visit` never presents a live credential: it always gets the catalog for unverified
-  agents (`verification: withheld`). Disclosure goes through `kya_visit` and its approval only.
-- `hermes air logout` sticks: the old `air-kya` delegation is now moved, not copied, a marker stops a
-  second migration, and logout also deletes any copy an earlier version left behind.
-- Store content is treated as untrusted: discovery claim names, programId and environment are
-  validated before anything is sent (`INVALID_DISCOVERY`); the catalog is returned with a notice that
-  it is data, the presentation redacted if echoed back, control and format characters removed, and
-  size capped at 20,000 characters (`catalog_truncated`); `X-AIR-*` headers are validated.
-- `issueUrl` is passed on only on the site's own origin or an https `air3.com` host; other hosts are
-  named in `issue_url_withheld`, not linked.
-- `console_url`, `api_url` and `credential_api_url` must be https on `air3.com` or a subdomain
-  (`ENDPOINT_NOT_ALLOWED`); `mock_air_url` must be loopback.
+The plugin is now **AIR Agent** (`air-agent`), a wrapper of the hosted AIR Agent MCP server at
+`https://agents.mcp.air3.com`, and replaces AIR Agent KYA. The repository is now a monorepo with one
+package per agent runtime.
 
+- `packages/hermes`: a portable Agent Plugins v1 package (`plugin.json` + `mcp.json` + skills, no
+  Python), installed with `hermes plugins install air3network/air-agent-hermes#packages/hermes`.
+  Hermes's own MCP client connects to the server, and its OAuth 2.1 sign-in
+  (`hermes mcp login air`) connects the user's AIR account through the AIR Agent Console. The `air`
+  server is declared `trust: untrusted`, so Hermes asks before every tool that isn't read-only, and
+  gets a 300 s tool-call timeout for the tools that wait on the user or a delivery.
+- `packages/openclaw`: a Codex-format OpenClaw bundle (`.codex-plugin/plugin.json` + `.mcp.json` +
+  skills), published to ClawHub as `@air3/air-agent`. The user adds the `air` server with
+  `openclaw mcp add … --auth oauth` and signs in with `openclaw mcp login air`.
+- 46 tools served by the server: the AIR account and proofs (`get_public_key`, `air_credentials`,
+  `air_verify_by_agent`, `air_send_feedback`, `intent_access`), Spend (product search, checkout and
+  payment, orders, refunds, cards, spending limits, purchase instructions: 27 `spend_` tools) and,
+  for Intent Network closed-beta users, the 14 `intent_` tools. Listed in each package's `TOOLS.md`.
+- The server's skills `air`, `air-spend` and `air-intent` ship in both packages, each with a note on
+  tool names (`mcp__air__<tool>` in Hermes, `air__<tool>` in OpenClaw) and sign-in for both runtimes.
+  The two packages' `skills/`, `TOOLS.md` and `LICENSE` are identical copies.
+- Removed: `kya_visit`, `air_whoami`, the `hermes air` CLI, `/air`, the `pre_tool_call` approval
+  hook, the local P-256 agent key and the Python dependencies. Proofs now go through
+  `air_verify_by_agent`. Defaults move from the AIR sandbox to production.
 
 ## 0.1.2
 

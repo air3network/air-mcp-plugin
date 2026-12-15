@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "air": {
+      "url": "https://agents.mcp.air3.com",
+      "transport": "streamable-http",
+      "auth": "oauth"
+    }
+  }
+}
