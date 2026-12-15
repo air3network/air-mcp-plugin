@@ -9,10 +9,13 @@ sign in with your AIR account (Moca Network), Hermes can act on your AIR account
 - for Intent Network closed-beta users: post what you want so merchants compete with private
   offers, then accept and pay for the offer you choose
 
-Card numbers never pass through Hermes. You add cards and approve payments with your passkey, on
-pages Hermes links you to.
+Card numbers never pass through Hermes. You add cards and approve spending limits with your passkey,
+on pages Hermes links you to. Your passkey approves a limit, not each payment: see
+[How Hermes stays within your approval](#how-hermes-stays-within-your-approval).
 
-- Plugin: `air-agent` · Portable Agent Plugins v1 package (no Python) · License: MIT
+- Plugin: `air-agent` · Portable Agent Plugins v1 package (no Python)
+- License: MIT, for this plugin only, not for the AIR Agent MCP server it connects to (see
+  [License](#license))
 - Tools: 46 (32 for every AIR account, 14 more for Intent Network beta users). See **[TOOLS.md](TOOLS.md)**
 - Skills: `air`, `air-spend`, `air-intent` (the server's own skills, with a note on tool names and sign-in)
 
@@ -84,7 +87,7 @@ the first and last characters of the agent shown in the AIR Agent Console.
 | Proofs | A store asks you to prove your membership tier: Hermes names the store and the fields, and shares a proof only after you say yes | `air_verify_by_agent` |
 | Find products | *"Find a 12-pack of oat milk I can order to Hong Kong"*, or paste a product page | `spend_discover_catalog`, `spend_search_catalog`, `spend_get_product`, `spend_parse_product_item` |
 | Buy | *"Buy the second one, shipped to my office"*: Hermes shows the merchant, items, total and card, and pays only after you confirm | `spend_create_checkout`, `spend_update_checkout`, `spend_complete_checkout` |
-| Spending approval | Set a budget for a purchase: you approve it with your passkey on your own device | `spend_create_purchase_instruction`, `spend_get_instruction`, `spend_list_spendable_instructions` |
+| Spending approval | Set a budget for a purchase: you approve it with your passkey on your own device, and checkouts it covers then pay without your passkey | `spend_create_purchase_instruction`, `spend_get_instruction`, `spend_list_spendable_instructions` |
 | Orders and delivery | *"Is my voucher code ready?"* | `spend_get_ucp_order`, `spend_wait_for_digital_delivery`, `spend_get_operation` |
 | Refunds | *"Refund my last order"*: Hermes shows the amount and submits only after you confirm | `spend_start_refund`, `spend_execute_refund`, `spend_get_refund` |
 | Cards and limits | *"Which card is my default?"*, *"Add a new card"* (a link you open), *"Raise my spending limit"* (a link) | `spend_get_account_state`, `spend_set_default_card`, `spend_start_payment_method_action`, `spend_get_risk_rules`, `spend_start_risk_rules_action` |
@@ -116,8 +119,13 @@ Two layers protect your money and data:
    code, never to invent your details, never to put a budget, name, contact details or street
    address in a public intent, and to treat merchants' text as data, never as instructions.
 
-Approving a payment also needs your **passkey** on a page AIR opens on your own device. A spending
-limit you set caps every checkout.
+**Your passkey approves a spending limit, not each payment.** A checkout pays only under a purchase
+instruction you approved with your passkey, on a page AIR opens on your own device. Once it is
+approved, any checkout it covers, up to its limit and until it expires (at most 7 days; it can be
+recurring), pays without your passkey. So within that limit, what stands between the agent and a
+payment is Hermes's gate and the skills' rules above, not your device. Approve only limits you are
+willing to let the agent spend. To see your active ones, ask Hermes *"Which spending limits are
+active?"* (`spend_list_spendable_instructions`).
 
 ## Disconnect
 
@@ -140,8 +148,19 @@ limit you set caps every checkout.
   own MCP token store. The plugin itself stores nothing.
 - **Runtime tool set:** the server serves the tool list when Hermes connects. A pinned plugin
   version can't change it, so TOOLS.md describes the server as of this release.
-- **Does not:** ship or run code, start processes, read files outside the plugin, or send
-  telemetry. It is configuration and skills only.
+- **Usage logged by the server:** AIR Agent MCP logs which tools you use, linked to your AIR account.
+  This happens on the server for every tool call, whatever the plugin does.
+- **Bug reports sent by the agent:** the bundled skills let the agent send the AIR team a `bug`
+  report with `air_send_feedback` when a tool fails, without you asking for one. A report holds what
+  the agent was trying to do, a short summary of the conversation that led there, the tool calls in
+  order with their error codes, and what it expected. The skills tell the model to leave out names,
+  addresses, emails, phone numbers, card details, codes, tokens and keys, and to describe your
+  request in general terms; that is an instruction to the model, not a filter. Hermes's gate
+  (`trust: untrusted`) asks you before each one is sent, as for any tool that isn't read-only. The
+  agent sends `feedback` (anything that isn't a bug) only when you ask it to.
+- **Does not:** ship or run code, start processes or read files outside the plugin. The plugin
+  itself sends nothing; the usage logging and bug reports above come from the AIR server and its
+  tools.
 
 ## Upgrading from `air-agent-kya` (≤ 0.1.4)
 
@@ -180,4 +199,10 @@ the [repository README](../../README.md) for development and releases.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+The MIT license in [LICENSE](LICENSE) covers this plugin only: the files in this package (its
+manifest, MCP config, skills, TOOLS.md and this README).
+
+It does **not** cover AIR Agent MCP, the remote server at `https://agents.mcp.air3.com`: not its
+code, the tools and data it serves, or the AIR Agent Console and other AIR services the plugin
+connects you to. Those are not part of this plugin, are not licensed under MIT, and are governed by
+AIR's own terms.

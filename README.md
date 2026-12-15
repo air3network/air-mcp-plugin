@@ -75,4 +75,10 @@ When the server changes its tools or skills:
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+The MIT license in [LICENSE](LICENSE) covers the plugins only: the files in this repository (the
+manifests, MCP configs, skills, TOOLS.md and docs). Each package carries its own copy.
+
+It does **not** cover AIR Agent MCP, the remote server at `https://agents.mcp.air3.com`: not its
+code, the tools and data it serves, or the AIR Agent Console and other AIR services the plugins
+connect to. Those are not part of these plugins, are not licensed under MIT, and are governed by
+AIR's own terms.
