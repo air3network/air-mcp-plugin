@@ -1,6 +1,6 @@
 {
   "name": "air-agent",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "AIR Agent MCP for OpenClaw: connects OpenClaw to the user's AIR account through the hosted AIR Agent MCP server (https://agents.mcp.air3.com). OpenClaw can show the user's AIR credentials and share proofs from them, find products across merchants and buy them through checkout, and manage cards, spending limits, orders and refunds, paying only after the user approves. Intent Network closed-beta users can also post purchase requests and accept merchants' private offers. Includes the server's skills (air, air-spend, air-intent).",
   "author": {
     "name": "AIR3 Network",
