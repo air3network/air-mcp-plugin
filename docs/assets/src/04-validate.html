@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hermes plugins validate packages/hermes</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* The text in the window is the command's real output, copied as printed (Hermes v0.23.0). */
+  .page { padding: 72px 96px; justify-content: center; }
+  .win { border: 1px solid #333; border-radius: 14px; background: #0d0d0d; overflow: hidden; }
+  .bar { height: 46px; background: #1c1c1c; display: flex; align-items: center; padding: 0 18px; gap: 9px; position: relative; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; background: #3f3f3f; }
+  .bar .t { position: absolute; left: 0; right: 0; text-align: center; font-size: 16px; color: #8a8a8a; }
+  pre { padding: 34px 38px 40px; font-size: 19.5px; line-height: 1.8; color: #e5e5e5; white-space: pre; }
+  .p { color: #737373; }
+  .ok { color: #4ade80; }
+  .b { font-weight: 700; color: #fff; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="win">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t mono">air-agent</span></div>
+<pre class="mono"><span class="p">$</span> hermes plugins validate packages/hermes
+<span class="ok">✓</span> portable manifest — plugin.json parses (Agent Plugins v1)
+<span class="ok">✓</span> manifest fields — name present
+<span class="ok">✓</span> config schema — not declared
+<span class="ok">✓</span> server trust: air — untrusted (Hermes asks before every write-capable tool call)
+<span class="ok">✓</span> security scan — safe
+◆ Isolation — portable plugin (no Python): runs anywhere
+
+<span class="b">Validation passed.</span></pre>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AIR Agent for Hermes: what you can ask</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+  .tile { border: 1px solid #262626; border-radius: 14px; padding: 22px 24px 24px; background: #0a0a0a; min-height: 178px; }
+  .tile .area { font-size: 17px; letter-spacing: 1.4px; text-transform: uppercase; color: #a3a3a3; }
+  .tile .ask { font-size: 25px; line-height: 1.3; margin-top: 14px; }
+  .tile .ask + .ask { margin-top: 10px; }
+  .beta { font-size: 14px; letter-spacing: 1px; border: 1px solid #525252; border-radius: 99px; padding: 2px 9px; margin-left: 8px; color: #d4d4d4; vertical-align: 1px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <svg viewBox="-0.2 -0.2 45.2 45.2" fill="none"><path d="M1.00771 26.0182C3.10245 22.0645 11.3615 22.37 19.4636 26.6848C27.5657 31.0089 32.4288 37.7126 30.3433 41.6663C28.2486 45.62 19.9896 45.3145 11.8874 40.9996C3.78532 36.6756 -1.08703 29.9719 1.00771 26.0182ZM36.7198 5.5089C41.1769 5.5089 44.7942 12.9719 44.7942 22.1756C44.7942 31.3793 41.1769 38.8422 36.7198 38.8422C32.2627 38.8422 28.6454 31.3793 28.6454 22.1756C28.6454 12.9719 32.2627 5.5089 36.7198 5.5089ZM11.8598 3.44409C19.9619 -0.879984 28.2209 -1.17628 30.3156 2.77742C32.4104 6.73113 27.538 13.4348 19.4359 17.7589C11.3338 22.083 3.07477 22.3793 0.980031 18.4256C-1.11471 14.4719 3.75764 7.76816 11.8598 3.44409Z" fill="#fff"/></svg>
+    <span class="name">AIR Agent</span><span class="for">for Hermes</span>
+  </div>
+  <h1>What you can ask Hermes</h1>
+
+  <div class="grid">
+    <div class="tile">
+      <div class="area">Your AIR account</div>
+      <div class="ask">“Which AIR credentials do I have?”</div>
+    </div>
+    <div class="tile">
+      <div class="area">Find products</div>
+      <div class="ask">“Find a 12-pack of oat milk I can order to Hong Kong”</div>
+    </div>
+    <div class="tile">
+      <div class="area">Buy</div>
+      <div class="ask">“Buy the second one, shipped to my office”</div>
+    </div>
+    <div class="tile">
+      <div class="area">Orders and refunds</div>
+      <div class="ask">“Is my voucher code ready?”</div>
+      <div class="ask">“Refund my last order”</div>
+    </div>
+    <div class="tile">
+      <div class="area">Cards and limits</div>
+      <div class="ask">“Which card is my default?”</div>
+      <div class="ask">“Raise my spending limit”</div>
+    </div>
+    <div class="tile">
+      <div class="area">Intent Network<span class="beta">BETA</span></div>
+      <div class="ask">“Get me offers for a standing desk delivered in SF by Friday”</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>46 tools (14 for Intent Network beta users) · 3 skills · no local code</span>
+    <span>Hermes pays only after you confirm</span>
+  </div>
+</div>
+</body>
+</html>

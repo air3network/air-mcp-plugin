@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AIR Agent for Hermes: connect your AIR account</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .steps { margin-top: 28px; margin-bottom: 26px; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 18px; flex: 1; }
+  .step { border: 1px solid #262626; border-radius: 14px; padding: 22px 24px; background: #0a0a0a; display: flex; flex-direction: column; }
+  .num { font-size: 17px; letter-spacing: 1.4px; text-transform: uppercase; color: #a3a3a3; }
+  .what { font-size: 27px; font-weight: 700; letter-spacing: -0.3px; margin-top: 10px; }
+  pre { margin-top: 18px; font-size: 17.5px; line-height: 1.55; color: #e5e5e5; background: #171717; border-radius: 10px; padding: 16px 18px; white-space: pre; }
+  pre .c { color: #737373; }
+  pre .k { color: #a3a3a3; }
+  .how { font-size: 19px; color: #a3a3a3; margin-top: 16px; line-height: 1.4; text-wrap: pretty; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <svg viewBox="-0.2 -0.2 45.2 45.2" fill="none"><path d="M1.00771 26.0182C3.10245 22.0645 11.3615 22.37 19.4636 26.6848C27.5657 31.0089 32.4288 37.7126 30.3433 41.6663C28.2486 45.62 19.9896 45.3145 11.8874 40.9996C3.78532 36.6756 -1.08703 29.9719 1.00771 26.0182ZM36.7198 5.5089C41.1769 5.5089 44.7942 12.9719 44.7942 22.1756C44.7942 31.3793 41.1769 38.8422 36.7198 38.8422C32.2627 38.8422 28.6454 31.3793 28.6454 22.1756C28.6454 12.9719 32.2627 5.5089 36.7198 5.5089ZM11.8598 3.44409C19.9619 -0.879984 28.2209 -1.17628 30.3156 2.77742C32.4104 6.73113 27.538 13.4348 19.4359 17.7589C11.3338 22.083 3.07477 22.3793 0.980031 18.4256C-1.11471 14.4719 3.75764 7.76816 11.8598 3.44409Z" fill="#fff"/></svg>
+    <span class="name">AIR Agent</span><span class="for">for Hermes</span>
+  </div>
+  <h1>Connect your AIR account</h1>
+  <div class="lede">OAuth 2.1 with PKCE. No API key.</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">Step 1</div>
+      <div class="what">Install</div>
+      <pre class="mono">hermes plugins install \
+  air-agent
+hermes plugins enable \
+  air-agent</pre>
+      <div class="how">A manifest, the server's address and its skills. No Python.</div>
+    </div>
+    <div class="step">
+      <div class="num">Step 2</div>
+      <div class="what">Add the server</div>
+      <pre class="mono"><span class="c"># ~/.hermes/config.yaml</span>
+<span class="k">mcp_servers:</span>
+  <span class="k">air:</span>
+    <span class="k">url:</span> https://agents.mcp.air3.com
+    <span class="k">auth:</span> oauth
+    <span class="k">trust:</span> untrusted
+    <span class="k">timeout:</span> 300</pre>
+      <div class="how"><span class="mono" style="font-size:17px">trust: untrusted</span> makes Hermes ask before a payment.</div>
+    </div>
+    <div class="step">
+      <div class="num">Step 3</div>
+      <div class="what">Sign in</div>
+      <pre class="mono">hermes mcp login air</pre>
+      <div class="how">Hermes opens the AIR Agent Console. Sign in with your AIR account, check what the agent asks for, and approve it.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Check it works: <span class="mono" style="font-size:17px;color:#e5e5e5">hermes mcp test air</span></span>
+    <span>docs.air3.com</span>
+  </div>
+</div>
+</body>
+</html>
