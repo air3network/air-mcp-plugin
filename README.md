@@ -1,5 +1,7 @@
 # AIR Agent plugins
 
+![AIR Agent](docs/assets/banner.png)
+
 Plugins that connect agent runtimes to **AIR Agent MCP**, the hosted MCP server at
 `https://agents.mcp.air3.com`. Once the user signs in with their AIR account (Moca Network), the agent
 can show their AIR credentials and share proofs from them, find products and buy them through
@@ -24,7 +26,8 @@ air-agent-hermes/
 ├── packages/
 │   ├── hermes/              Agent Plugins v1: plugin.json + mcp.json, skills/, TOOLS.md, LICENSE
 │   └── openclaw/            Codex-format bundle: .codex-plugin/plugin.json + .mcp.json, skills/, TOOLS.md, LICENSE
-└── docs/                    Hermes catalog entry draft and PR text
+└── docs/                    Hermes catalog entry draft and PR text, assets/ (logo, banner),
+                             screenshots/ (the catalog gallery)
 ```
 
 Each package has to stand alone: Hermes installs only its folder (a sparse checkout of

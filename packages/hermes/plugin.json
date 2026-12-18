@@ -7,20 +7,29 @@
     "name": "AIR3 Network",
     "url": "https://air3.com"
   },
-  "homepage": "https://github.com/air3network/air-agent-hermes/tree/main/packages/hermes",
+  "homepage": "https://docs.air3.com/products/agents/integrating-air-agent-mcp",
   "repository": "https://github.com/air3network/air-agent-hermes",
   "license": "MIT",
   "keywords": [
     "air",
+    "air-agent",
     "moca",
+    "moca-network",
     "identity",
     "credentials",
     "sd-jwt",
+    "proofs",
     "commerce",
+    "agentic-commerce",
+    "shopping",
     "checkout",
     "payments",
+    "wallet",
+    "refunds",
+    "passkey",
     "intent-network",
-    "mcp"
+    "mcp",
+    "oauth"
   ],
   "extensions": {
     "com.nousresearch.hermes": {
