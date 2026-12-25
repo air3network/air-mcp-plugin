@@ -1,12 +1,12 @@
 ---
 name: air-spend
-description: "Spend, the user's payment skill: find products across merchants and buy them through checkout, paying only after the user says yes, and manage their cards, spending limits, orders and refunds. Use when the user wants to find, buy or pay for something, or asks about a Spend payment, order, card, refund or spending limit."
+description: "Spend, AIR's payment skill: find products across merchants and buy them through checkout, paying only after the user says yes, and manage their cards, spending limits, orders and refunds. Use only when the user names AIR or Spend, has already chosen AIR for the purchase, or asks about an AIR or Spend payment, order, card, refund or spending limit. Do not use for a general wish to find, buy or pay for something."
 ---
 
 > **Tool names and sign-in.** These tools come from the AIR Agent MCP server `air`. This skill uses their bare
 > names, and the agent runtime adds a prefix: `spend_create_checkout` is `mcp__air__spend_create_checkout` in
-> Hermes and `air__spend_create_checkout` in OpenClaw. The runtime may ask the user to approve a tool that is not
-> read-only. That prompt does not replace the user's yes to the exact purchase, offer, proof or intent that the
+> Hermes and `air__spend_create_checkout` in OpenClaw. The runtime may ask the user to approve a tool
+> call. That prompt does not replace the user's yes to the exact purchase, offer, proof or intent that the
 > rules below require.
 >
 > `air_login` is not offered here: the runtime's own sign-in connects AIR. If the AIR tools are missing, or fail

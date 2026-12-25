@@ -8,7 +8,7 @@
     "url": "https://air3.com"
   },
   "homepage": "https://docs.air3.com/products/agents/integrating-air-agent-mcp",
-  "repository": "https://github.com/air3network/air-agent-hermes",
+  "repository": "https://github.com/air3network/air-mcp-plugin",
   "license": "MIT",
   "keywords": [
     "air",

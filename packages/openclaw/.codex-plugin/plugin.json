@@ -6,8 +6,8 @@
     "name": "AIR3 Network",
     "url": "https://air3.com"
   },
-  "homepage": "https://github.com/air3network/air-agent-hermes/tree/main/packages/openclaw",
-  "repository": "https://github.com/air3network/air-agent-hermes",
+  "homepage": "https://github.com/air3network/air-mcp-plugin/tree/main/packages/openclaw",
+  "repository": "https://github.com/air3network/air-mcp-plugin",
   "license": "MIT",
   "keywords": [
     "air",

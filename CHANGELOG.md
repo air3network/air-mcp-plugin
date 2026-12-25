@@ -1,17 +1,27 @@
 # Changelog
 
-## 0.2.0
+## 0.0.3
+
+- The `air` skill asks the user before sending each bug report.
+- `air-spend` and `air-intent` trigger only when the user names AIR, Spend or the Intent Network, has
+  already chosen AIR for the purchase, or asks about something already there.
+- Install commands and repository links point to `air3network/air-mcp-plugin`.
+- Docs corrected: with `trust: untrusted`, Hermes asks before every call, read-only tools included,
+  unless the user has turned approvals off.
+
+## 0.0.2
 
 The plugin is now **AIR Agent** (`air-agent`), a wrapper of the hosted AIR Agent MCP server at
 `https://agents.mcp.air3.com`, and replaces AIR Agent KYA. The repository is now a monorepo with one
 package per agent runtime.
 
 - `packages/hermes`: a portable Agent Plugins v1 package (`plugin.json` + `mcp.json` + skills, no
-  Python), installed with `hermes plugins install air3network/air-agent-hermes#packages/hermes`.
+  Python), installed with `hermes plugins install air3network/air-mcp-plugin#packages/hermes`.
   Hermes's own MCP client connects to the server, and its OAuth 2.1 sign-in
   (`hermes mcp login air`) connects the user's AIR account through the AIR Agent Console. The `air`
-  server is declared `trust: untrusted`, so Hermes asks before every tool that isn't read-only, and
-  gets a 300 s tool-call timeout for the tools that wait on the user or a delivery.
+  server is declared `trust: untrusted`, so Hermes asks before every call unless the user has
+  turned approvals off, and gets a 300 s tool-call timeout for the tools that wait on the user or a
+  delivery.
 - `packages/openclaw`: a Codex-format OpenClaw bundle (`.codex-plugin/plugin.json` + `.mcp.json` +
   skills), published to ClawHub as `@air3/air-agent`. The user adds the `air` server with
   `openclaw mcp add … --auth oauth` and signs in with `openclaw mcp login air`.

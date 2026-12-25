@@ -1,12 +1,12 @@
 ---
 name: air
-description: "The user's AIR account and this agent's keys: connect the agent to AIR, list the user's AIR credentials, prove something about the user to a verifier with them, get the agent's public keys, and send the AIR team feedback or a bug report about these tools. Use when the user asks about their AIR account, their credentials or this agent, a verifier asks for proof, a tool here seems broken, or the user wants to send feedback. To buy something, use air-spend."
+description: "The user's AIR account and this agent's keys: connect the agent to AIR, list the user's AIR credentials, prove something about the user to a verifier with them, get the agent's public keys, and send the AIR team feedback or a bug report about these tools. Use when the user asks about their AIR account, their credentials or this agent, a verifier asks for proof, a tool here seems broken, or the user wants to send feedback. To buy something with AIR, use air-spend."
 ---
 
 > **Tool names and sign-in.** These tools come from the AIR Agent MCP server `air`. This skill uses their bare
 > names, and the agent runtime adds a prefix: `spend_create_checkout` is `mcp__air__spend_create_checkout` in
-> Hermes and `air__spend_create_checkout` in OpenClaw. The runtime may ask the user to approve a tool that is not
-> read-only. That prompt does not replace the user's yes to the exact purchase, offer, proof or intent that the
+> Hermes and `air__spend_create_checkout` in OpenClaw. The runtime may ask the user to approve a tool
+> call. That prompt does not replace the user's yes to the exact purchase, offer, proof or intent that the
 > rules below require.
 >
 > `air_login` is not offered here: the runtime's own sign-in connects AIR. If the AIR tools are missing, or fail
@@ -76,13 +76,13 @@ On the Intent Network, merchants compete with offers for what the user wants. It
 
 When you have `air_send_feedback`, use it to tell the AIR team about this server's tools. Pick its `kind`:
 
-- `bug`: a tool failed when it shouldn't have, returned something wrong, or its description or error didn't tell you what to do. Send it after you have done what the error's hint says, not instead of it. You may send it without being asked.
+- `bug`: a tool failed when it shouldn't have, returned something wrong, or its description or error didn't tell you what to do. Send it after you have done what the error's hint says, not instead of it. Ask the user before each one: say what failed and what the report would say, and send it only after they say yes to that report. If they say no or don't answer, don't send it.
 - `feedback`: anything else about the tools: what worked, what was confusing, slow or missing, ideas and requests. Send it only when the user asks you to.
 
 When the user asks you to review this conversation and send feedback:
 
 1. Go through the conversation for how the tools behaved: which calls worked, which failed or needed a retry, where a description or an error left you unsure, what took more steps than it should, and what the user wanted that no tool could do.
-2. Send one `feedback` report with a one-line `summary` and the rest in `details`, naming the tools concerned. Send a failure that is a real bug as its own `bug` report.
+2. Send one `feedback` report with a one-line `summary` and the rest in `details`, naming the tools concerned. A failure that is a real bug goes in its own `bug` report: ask the user before sending each one, as above.
 3. Tell the user what you sent, in a sentence or two.
 
 Either way:
@@ -97,4 +97,4 @@ It returns a `ref`; no reply or fix is promised. Tell the user you sent it, then
 
 ## Other skills
 
-To find or buy something, or for the user's cards, payments and refunds, use the `air-spend` skill.
+To find or buy something with AIR, or for the user's AIR cards, payments and refunds, use the `air-spend` skill.

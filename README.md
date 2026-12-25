@@ -13,7 +13,7 @@ list. The server serves the tools.
 
 | Runtime | Package | Install | Docs |
 |---|---|---|---|
-| Hermes | [`packages/hermes`](packages/hermes) | `hermes plugins install air3network/air-agent-hermes#packages/hermes` | [README](packages/hermes/README.md) |
+| Hermes | [`packages/hermes`](packages/hermes) | `hermes plugins install air3network/air-mcp-plugin#packages/hermes` | [README](packages/hermes/README.md) |
 | OpenClaw | [`packages/openclaw`](packages/openclaw) | `openclaw plugins install @air3/air-agent` (ClawHub) | [README](packages/openclaw/README.md) |
 
 Both packages have the same name (`air-agent`) and version, the same MCP server name (`air`), and the
@@ -22,7 +22,7 @@ same 46 tools: [TOOLS.md](packages/hermes/TOOLS.md).
 ## Layout
 
 ```
-air-agent-hermes/
+air-mcp-plugin/
 ├── packages/
 │   ├── hermes/              Agent Plugins v1: plugin.json + mcp.json, skills/, TOOLS.md, LICENSE
 │   └── openclaw/            Codex-format bundle: .codex-plugin/plugin.json + .mcp.json, skills/, TOOLS.md, LICENSE
@@ -70,7 +70,9 @@ When the server changes its tools or skills:
 
 - **Skills.** The skills are the server's own (`skills/` in its source, also served as
   `skill://<name>/SKILL.md`), with one note added under the frontmatter of each `SKILL.md`. Copy the
-  new text in and keep the note.
+  new text in and keep the note. Also keep two rules if the server's text differs: ask the user before
+  each bug report (`air`), and trigger the shopping skills only for AIR (the `description` of
+  `air-spend` and `air-intent`).
 - **Tools.** Update the table in `TOOLS.md`: one row per tool, its access (*read*, *write*, or
   *write, irreversible* from the tool's `readOnlyHint` and `destructiveHint`), a one-line summary and
   its required inputs, and the counts at the top. Beta-only tools go under the Intent Network heading.

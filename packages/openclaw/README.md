@@ -25,11 +25,11 @@ passkey, on pages OpenClaw links you to. Your passkey approves a limit, not each
 openclaw plugins install @air3/air-agent
 ```
 
-From a local checkout of the [air-agent-hermes](https://github.com/air3network/air-agent-hermes)
+From a local checkout of the [air-mcp-plugin](https://github.com/air3network/air-mcp-plugin)
 repository:
 
 ```bash
-openclaw plugins install ./air-agent-hermes/packages/openclaw
+openclaw plugins install ./air-mcp-plugin/packages/openclaw
 ```
 
 A local path is outside ClawHub's review, so OpenClaw asks you to confirm it (`--force`) and to accept
@@ -86,13 +86,13 @@ in the AIR Agent Console.
 |---|---|---|
 | Your AIR account | *"Which AIR credentials do I have?"* | `air_credentials`, `get_public_key` |
 | Proofs | A store asks you to prove your membership tier: OpenClaw names the store and the fields, and shares a proof only after you say yes | `air_verify_by_agent` |
-| Find products | *"Find a 12-pack of oat milk I can order to Hong Kong"*, or paste a product page | `spend_discover_catalog`, `spend_search_catalog`, `spend_get_product`, `spend_parse_product_item` |
+| Find products | *"Use AIR to find a 12-pack of oat milk I can order to Hong Kong"*, or paste a product page and ask to buy it with AIR | `spend_discover_catalog`, `spend_search_catalog`, `spend_get_product`, `spend_parse_product_item` |
 | Buy | *"Buy the second one, shipped to my office"*: OpenClaw shows the merchant, items, total and card, and pays only after you confirm | `spend_create_checkout`, `spend_update_checkout`, `spend_complete_checkout` |
 | Spending approval | Set a budget for a purchase: you approve it with your passkey on your own device, and checkouts it covers then pay without your passkey | `spend_create_purchase_instruction`, `spend_get_instruction`, `spend_list_spendable_instructions` |
 | Orders and delivery | *"Is my voucher code ready?"* | `spend_get_ucp_order`, `spend_wait_for_digital_delivery`, `spend_get_operation` |
 | Refunds | *"Refund my last order"*: OpenClaw shows the amount and submits only after you confirm | `spend_start_refund`, `spend_execute_refund`, `spend_get_refund` |
 | Cards and limits | *"Which card is my default?"*, *"Add a new card"* (a link you open), *"Raise my spending limit"* (a link) | `spend_get_account_state`, `spend_set_default_card`, `spend_start_payment_method_action`, `spend_get_risk_rules`, `spend_start_risk_rules_action` |
-| Intent Network (beta) | *"Get me offers for a standing desk delivered in SF by Friday"*: OpenClaw drafts a public request with no budget, name or address, posts it after you approve, compares the offers and pays the one you accept | `intent_post`, `intent_offers`, `intent_accept`, `spend_create_order_task`, and 12 more |
+| Intent Network (beta) | *"Use the Intent Network to get me offers for a standing desk delivered in SF by Friday"*: OpenClaw drafts a public request with no budget, name or address, posts it after you approve, compares the offers and pays the one you accept | `intent_post`, `intent_offers`, `intent_accept`, `spend_create_order_task`, and 12 more |
 | Feedback | *"Send the AIR team feedback about this"* | `air_send_feedback` |
 
 OpenClaw names each tool `air__<tool>`. [TOOLS.md](TOOLS.md) lists all 46 with what each does,
@@ -147,13 +147,14 @@ payment: they are instructions to the model, not something OpenClaw or the serve
   can't change it, so TOOLS.md describes the server as of this release.
 - **Usage logged by the server:** AIR Agent MCP logs which tools you use, linked to your AIR account.
   This happens on the server for every tool call, whatever the plugin does.
-- **Bug reports sent by the agent:** the bundled skills let the agent send the AIR team a `bug`
-  report with `air_send_feedback` when a tool fails, without you asking for one. A report holds what
-  the agent was trying to do, a short summary of the conversation that led there, the tool calls in
-  order with their error codes, and what it expected. The skills tell the model to leave out names,
-  addresses, emails, phone numbers, card details, codes, tokens and keys, and to describe your
-  request in general terms; that is an instruction to the model, not a filter. Outside a Codex
-  session with `--approval prompt`, OpenClaw doesn't ask you before one is sent. The agent sends
+- **Bug reports sent by the agent:** when a tool fails, the agent can offer to send the AIR team a
+  `bug` report with `air_send_feedback`. The bundled skills tell it to ask you before each one, and
+  to send it only after you say yes. A report holds what the agent was trying to do, a short summary
+  of the conversation that led there, the tool calls in order with their error codes, and what it
+  expected. The skills tell the model to leave out names, addresses, emails, phone numbers, card
+  details, codes, tokens and keys, and to describe your request in general terms; that is an
+  instruction to the model, not a filter. Outside a Codex session with `--approval prompt`, OpenClaw
+  itself doesn't ask you before one is sent, so the skills' rule is the only check. The agent sends
   `feedback` (anything that isn't a bug) only when you ask it to.
 - **Does not:** ship or run code, start processes or read files outside the plugin. The plugin
   itself sends nothing; the usage logging and bug reports above come from the AIR server and its

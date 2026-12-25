@@ -4,7 +4,7 @@ Every tool the AIR Agent MCP server (`https://agents.mcp.air3.com`) offers, 46 i
 
 Each runtime prefixes the tool names: `mcp__air__<tool>` in Hermes, `air__<tool>` in OpenClaw. The server sends each tool's full description and input schema on connect; this list is a map, not a contract.
 
-**Access:** *read* tools only read. *write* tools change something (open a checkout, post an intent, create a link). *write, irreversible* tools spend or move money, send something a merchant acts on, or close something for good. Hermes asks before every *write* tool when the server is `trust: untrusted`, and OpenClaw is set to ask with `--approval prompt` (see each README).
+**Access:** *read* tools only read. *write* tools change something (open a checkout, post an intent, create a link). *write, irreversible* tools spend or move money, send something a merchant acts on, or close something for good. When the server is `trust: untrusted`, Hermes asks before every call, *read* tools included, unless the user already approved that tool for the session or for good, or has turned approvals off. OpenClaw is set to ask with `--approval prompt` (see each README).
 
 ## AIR account, keys and proofs
 
@@ -13,7 +13,7 @@ Each runtime prefixes the tool names: `mcp__air__<tool>` in Hermes, `air__<tool>
 | `get_public_key` | read | Returns this agent's public key: its AIR key (P-256, base64 SPKI, as the AIR Agent Console shows it) or, with `alg` `secp256k1-schnorr`, its Nostr key. Needs no AIR account; use it to check the connection. | none |
 | `air_credentials` | read | Lists the credentials in the user's AIR account, newest first (schema, issuer, type, proof type, date), with paging. | none |
 | `air_verify_by_agent` | write | Proves something about the user to a verifier: runs the verifier's AIR program against the user's credentials and returns the status and an SD-JWT presentation bound to the verifier's nonce, disclosing only the fields asked for. | `programId`, `fieldsToDisclose`, `nonce` |
-| `air_send_feedback` | write | Sends the AIR team a bug report or feedback about these tools, and returns a reference. The skills let the agent send a `bug` report without being asked; it includes a short summary of the conversation. The skills tell the model to leave out personal and payment data, but nothing filters it. | `kind`, `summary`, `details` |
+| `air_send_feedback` | write | Sends the AIR team a bug report or feedback about these tools, and returns a reference. The skills tell the agent to ask the user before sending each `bug` report, and to send `feedback` only when the user asks for it. A `bug` report includes a short summary of the conversation. The skills tell the model to leave out personal and payment data, but nothing filters it. | `kind`, `summary`, `details` |
 | `intent_access` | read | Checks whether the user's AIR account is on the Intent Network's closed-beta allowlist, and says how to get the `intent_` tools if it is. | none |
 
 ## Find products

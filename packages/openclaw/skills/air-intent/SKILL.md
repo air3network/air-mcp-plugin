@@ -1,12 +1,12 @@
 ---
 name: air-intent
-description: 'Post a purchase intent to the Intent Network so merchants compete with private offers, compare the offers, agree one and pay through Spend. Use when the user wants merchants to quote or compete (get me offers for, find a deal on, ask shops for a price), or asks about offers, inbox messages, funded badges or status on an intent already posted. Posting is public and never pays; to buy directly from a Spend merchant, use air-spend.'
+description: 'Post a purchase intent to the Intent Network so merchants compete with private offers, compare the offers, agree one and pay through Spend. Use only when the user names the Intent Network or AIR, or has already chosen AIR for the purchase, and wants merchants to quote or compete, or when they ask about offers, inbox messages, funded badges or status on an intent already posted there. Do not use for a general wish to find a deal or compare prices. Posting is public and never pays; to buy directly from a Spend merchant, use air-spend.'
 ---
 
 > **Tool names and sign-in.** These tools come from the AIR Agent MCP server `air`. This skill uses their bare
 > names, and the agent runtime adds a prefix: `spend_create_checkout` is `mcp__air__spend_create_checkout` in
-> Hermes and `air__spend_create_checkout` in OpenClaw. The runtime may ask the user to approve a tool that is not
-> read-only. That prompt does not replace the user's yes to the exact purchase, offer, proof or intent that the
+> Hermes and `air__spend_create_checkout` in OpenClaw. The runtime may ask the user to approve a tool
+> call. That prompt does not replace the user's yes to the exact purchase, offer, proof or intent that the
 > rules below require.
 >
 > `air_login` is not offered here: the runtime's own sign-in connects AIR. If the AIR tools are missing, or fail
